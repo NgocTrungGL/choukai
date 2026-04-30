@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>JLPT Listening Practice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <h1>JLPT Listening Practice</h1>
+      </header>
+
+      <section id="player-area" class="card">
+        <div class="question-header">
+          <button id="prevBtn" class="btn small">⟨ Prev</button>
+          <div id="qIndex">1 / 1</div>
+          <button id="nextBtn" class="btn small">Next ⟩</button>
+        </div>
+
+        <div class="media-row">
+          <div class="image-wrap">
+            <img id="qImage" src="assets/example.jpg" alt="question image" />
+          </div>
+          <div class="controls">
+            <audio id="audio" preload="none"></audio>
+            <div class="play-row">
+              <button id="playBtn" class="btn primary">Play</button>
+              <button id="replayBtn" class="btn">Replay</button>
+              <button id="revealBtn" class="btn outline">Reveal</button>
+            </div>
+            <div id="transcript" class="transcript hidden"></div>
+          </div>
+        </div>
+
+        <div id="options" class="options"></div>
+        <div class="actions">
+          <div id="feedback" class="feedback"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
