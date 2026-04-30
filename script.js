@@ -11,7 +11,7 @@ const QUESTIONS = [
       "男の学生から3千円を返してもらう",
       "男の学生の部費を代わりに払う",
     ],
-    answerIndex: 0,
+    answerIndex: 3,
   },
 ];
 
