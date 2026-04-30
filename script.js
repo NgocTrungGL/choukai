@@ -58,6 +58,7 @@ function selectOption(idx) {
   [...optionsWrap.children].forEach((el, i) => {
     el.classList.toggle("selected", i === idx);
     el.classList.remove("correct", "wrong");
+    el.classList.remove("fx-correct", "fx-wrong");
   });
   evaluateSelection();
 }
@@ -81,12 +82,24 @@ function evaluateSelection() {
   }
   if (selected === q.answerIndex) {
     feedbackEl.textContent = "Correct ✅";
-    optionsWrap.children[selected].classList.add("correct");
+    const target = optionsWrap.children[selected];
+    target.classList.add("correct");
+    triggerFx(target, "fx-correct");
   } else {
     feedbackEl.textContent = "Wrong ✖️ — correct shown below";
-    optionsWrap.children[selected].classList.add("wrong");
-    optionsWrap.children[q.answerIndex].classList.add("correct");
+    const wrong = optionsWrap.children[selected];
+    const right = optionsWrap.children[q.answerIndex];
+    wrong.classList.add("wrong");
+    right.classList.add("correct");
+    triggerFx(wrong, "fx-wrong");
+    triggerFx(right, "fx-correct");
   }
+}
+
+function triggerFx(el, className) {
+  el.classList.remove(className);
+  void el.offsetWidth;
+  el.classList.add(className);
 }
 
 prevBtn.addEventListener("click", () => {
